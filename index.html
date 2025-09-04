@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Builder Pattern — Laptop Customizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Navigation -->
+<div class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <div class="logo">E</div>
+      <div class="name">ElectraCart <span style="font-weight:400;color:#9ca3af">.in</span></div>
+    </div>
+    <div class="search">
+      <input placeholder="Search for laptops, phones, accessories…" />
+      <button>Search</button>
+    </div>
+    <div class="actionbar">
+      <div class="btn" id="signinBtn">Sign In</div>
+      <div class="btn" id="ordersBtn">Orders</div>
+      <div class="btn" id="cartBtn">Cart</div>
+    </div>
+  </div>
+</div>
+<!-- 🔽 Add the cart drawer right here 🔽 -->
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" class="close-btn">✕</button>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <aside class="sidebar"> ... </aside>
+    <main class="product"> ... </main>
+  </div>
+</body>
+
+  <div class="container">
+    <!-- Left rail / Categories -->
+    <aside class="rail">
+      <h3>Categories</h3>
+      <div class="filter">
+        <span class="chip">Laptops</span>
+        <span class="chip">Mobiles</span>
+        <span class="chip">Audio</span>
+        <span class="chip">Accessories</span>
+      </div>
+
+      <h3 style="margin-top:18px">Popular Filters</h3>
+      <label><input type="checkbox" /> SSD Storage</label>
+      <label><input type="checkbox" /> Dedicated Graphics</label>
+      <label><input type="checkbox" /> Backlit Keyboard</label>
+      <label><input type="checkbox" /> 1-Year Warranty+</label>
+    </aside>
+
+    <!-- Product + Configurator -->
+    <main class="product">
+      <div class="hero">
+        <div class="thumb">💻</div>
+        <div>
+          <h2 style="margin:0">Electra X15 — Customize Your Laptop</h2>
+          <div class="badges">
+            <span class="badge">#1 Bestseller</span>
+            <span class="badge" style="background:#ecfeff;color:#0e7490;border-color:#cffafe">Exchange Offer</span>
+            <span class="badge" style="background:#ecfdf5;color:#047857;border-color:#d1fae5">Free Delivery</span>
+          </div>
+          <p style="color:var(--muted);margin-top:4px">
+            Use the configurator below. We use the <strong>Builder Pattern</strong> in JavaScript to assemble your order step-by-step without exploding constructor parameters.
+          </p>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <section class="options" id="options">
+        <!-- Choices auto-generated in UI -->
+      </section>
+
+      <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap">
+        <button id="preset-student" class="choice">Use Student Preset</button>
+        <button id="preset-gaming" class="choice">Use Gaming Preset</button>
+        <button id="reset" class="choice" style="border-color:var(--danger);color:var(--danger)">Reset</button>
+      </div>
+
+      <details style="margin-top:14px">
+        <summary><strong>What is the Builder Pattern?</strong></summary>
+        <p style="color:var(--muted)">
+          We create a <code>LaptopBuilder</code> with chainable methods like <code>setRAM()</code>, <code>setStorage()</code>, <code>setGPU()</code>, etc.
+          Each call records a choice. Finally <code>build()</code> returns an immutable <code>Laptop</code> object.
+          Optional features can be added by adding new chain methods without touching existing code that uses the builder.
+        </p>
+      </details>
+    </main>
+
+    <!-- Cart / Summary -->
+    <aside class="cart">
+      <h3>Order Summary</h3>
+      <div class="row"><span>Base Price</span><span class="price" id="basePrice">₹ 59,990</span></div>
+      <div class="row"><span>RAM</span><span id="price-ram">—</span></div>
+      <div class="row"><span>Storage</span><span id="price-storage">—</span></div>
+      <div class="row"><span>Graphics</span><span id="price-gpu">—</span></div>
+      <div class="row"><span>Warranty</span><span id="price-warranty">—</span></div>
+      <div class="row"><span>OS</span><span id="price-os">—</span></div>
+      <div class="row"><span>Add-ons</span><span id="price-addons">—</span></div>
+      <div class="row total"><span>Total</span><span class="price" id="grand">₹ 59,990</span></div>
+      <div class="cta">
+        <button class="primary" id="addCart">Add to Cart (Builder)</button>
+        <button class="secondary" id="debugBtn">Show Built JSON</button>
+      </div>
+      <div id="miniCart" style="margin-top:10px;font-size:14px;color:#374151"></div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <small>
+      Demo store • Built to illustrate <strong>Builder Pattern</strong> for complex orders • 
+      No tracking, no checkout • 
+      <a href="#" id="add-feature">How to add a new optional feature?</a>
+    </small>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
